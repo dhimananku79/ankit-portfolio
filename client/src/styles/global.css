@@ -11,6 +11,10 @@ html {
   box-sizing: border-box;
 }
 
+html.smooth-scroll-active {
+  scroll-behavior: auto !important;
+}
+
 *, *:before, *:after {
   box-sizing: inherit;
 }

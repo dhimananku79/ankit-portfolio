@@ -36,7 +36,7 @@
 
 .header-container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -66,21 +66,24 @@
 }
 
 .navbar-logo-img {
-  height: 56px;
+  height: 68px;
   width: auto;
-  max-width: 220px;
+  max-width: 260px;
   object-fit: contain;
   display: block;
+  transform: scale(1.3);
+  transform-origin: left center;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
   transition: all var(--transition-fast);
 }
 
 .site-header.is-scrolled .navbar-logo-img {
-  height: 48px;
+  height: 58px;
+  transform: scale(1.15);
 }
 
 .site-logo:hover .navbar-logo-img {
-  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.45));
+  filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.55));
 }
 
 .navbar-logo-img.small {

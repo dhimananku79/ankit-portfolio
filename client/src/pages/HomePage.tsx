@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { AiHeroOrb } from '../components'
-import { useScrollReveal } from '../hooks'
+import { useScrollReveal, useSmoothScroll } from '../hooks'
 import '../styles/pages/HomePage.css'
 
 interface Project {
@@ -41,6 +41,7 @@ const roles = [
 ]
 
 export const HomePage: React.FC = () => {
+  useSmoothScroll()
   useScrollReveal()
 
   const [formData, setFormData] = useState<FormDataState>({ name: '', email: '', message: '' })
@@ -190,30 +191,30 @@ export const HomePage: React.FC = () => {
 
         <div className="hero-content-wrapper">
           <div className="hero-left-column">
-            <div className="hero-tag-pill reveal-on-scroll reveal-delay-1">
+            <div className="hero-tag-pill hero-animate-in hero-delay-1">
               <span className="hero-tag-dot" />
               <span className="hero-tag-text">FULL STACK DEVELOPER</span>
             </div>
 
-            <h1 className="hero-main-title reveal-on-scroll reveal-delay-2">
+            <h1 className="hero-main-title hero-animate-in hero-delay-2">
               Crafting Scalable <br />
               <span className="hero-highlight-gradient">Modern Web Systems</span>
             </h1>
 
             {/* Dynamic Typewriter Role */}
-            <div className="hero-typewriter-box reveal-on-scroll reveal-delay-3">
+            <div className="hero-typewriter-box hero-animate-in hero-delay-3">
               <span className="typewriter-symbol">&gt;</span>
               <span className="typewriter-role">{displayText}</span>
               <span className="typewriter-blink">_</span>
             </div>
 
-            <p className="hero-lead-text reveal-on-scroll reveal-delay-4">
+            <p className="hero-lead-text hero-animate-in hero-delay-4">
               I am <strong className="text-white">Ankit</strong>, a full stack software engineer dedicated to crafting
               ultra-fast, resilient web applications with <strong>React 19</strong>, <strong>TypeScript</strong>, and
               scalable <strong>Node.js</strong> backends.
             </p>
 
-            <div className="hero-cta-group reveal-on-scroll reveal-delay-5">
+            <div className="hero-cta-group hero-animate-in hero-delay-5">
               <a href="#projects" className="btn-luxury-primary">
                 <span>Explore Work</span>
                 <span className="btn-arrow">↗</span>
@@ -235,7 +236,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Metrics Telemetry Strip */}
-            <div className="hero-telemetry-row reveal-on-scroll reveal-delay-6">
+            <div className="hero-telemetry-row hero-animate-in hero-delay-6">
               <div className="telemetry-box">
                 <span className="telemetry-idx">[ 01 ]</span>
                 <span className="telemetry-title">React 19 & TS</span>
@@ -255,7 +256,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Right 3D Centerpiece */}
-          <div className="hero-centerpiece-column reveal-on-scroll reveal-delay-3">
+          <div className="hero-centerpiece-column hero-animate-in hero-delay-3">
             <AiHeroOrb />
           </div>
         </div>
@@ -269,7 +270,7 @@ export const HomePage: React.FC = () => {
         <div className="editorial-container">
           <div className="editorial-grid">
             {/* Left Architectural Feature Card */}
-            <div className="editorial-visual-card reveal-on-scroll reveal-delay-1">
+            <div className="editorial-visual-card reveal-slide-left">
               <div className="visual-card-inner">
                 <div className="code-card-header">
                   <div className="window-dots">
@@ -292,7 +293,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Right Editorial Storytelling */}
-            <div className="editorial-text-group reveal-on-scroll reveal-delay-2">
+            <div className="editorial-text-group reveal-slide-right">
               <span className="editorial-kicker">CRAFTSMANSHIP & PHILOSOPHY</span>
               <h2 className="editorial-heading">Where Logic Meets Elegant Architecture</h2>
               <p className="editorial-paragraph">
@@ -323,7 +324,7 @@ export const HomePage: React.FC = () => {
       <section className="sculpted-dark-section">
         <div className="sculpted-container">
           <div className="sculpted-grid">
-            <div className="sculpted-text-side reveal-on-scroll reveal-delay-1">
+            <div className="sculpted-text-side reveal-slide-left">
               <div className="sculpted-tag">
                 <span className="sculpted-tag-icon">⚡</span>
                 <span>FULL STACK SPECIALIZATION</span>
@@ -341,7 +342,7 @@ export const HomePage: React.FC = () => {
               </a>
             </div>
 
-            <div className="sculpted-visual-side reveal-on-scroll reveal-delay-2">
+            <div className="sculpted-visual-side reveal-slide-right">
               <div className="sculpted-metric-card">
                 <div className="metric-card-top">
                   <span className="metric-badge">REAL-TIME BENCHMARKS</span>
@@ -376,7 +377,7 @@ export const HomePage: React.FC = () => {
           -------------------------------------------------------------------- */}
       <section id="projects" className="gallery-portfolio-section">
         <div className="gallery-container">
-          <div className="section-title-center reveal-on-scroll">
+          <div className="section-title-center reveal-fade-up">
             <span className="section-subtitle-tag">CURATED OPERATIONS</span>
             <h2 className="section-header-title">Featured Engineering Work</h2>
             <p className="section-header-desc">
@@ -384,9 +385,9 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="gallery-cards-grid">
-            {projects.map((project, idx) => (
-              <div key={project.title} className={`luxury-gallery-card reveal-on-scroll reveal-delay-${idx + 1}`}>
+          <div className="gallery-cards-grid reveal-stagger-group">
+            {projects.map((project) => (
+              <div key={project.title} className="luxury-gallery-card">
                 <div className="card-media-frame">
                   <div className="frame-overlay-glow" />
                   <div className="frame-badge">{project.badge}</div>
@@ -439,7 +440,7 @@ export const HomePage: React.FC = () => {
           -------------------------------------------------------------------- */}
       <section className="precision-manifesto-section">
         <div className="manifesto-container">
-          <div className="manifesto-split-header reveal-on-scroll">
+          <div className="manifesto-split-header reveal-fade-up">
             <div className="manifesto-left">
               <span className="manifesto-kicker">ENGINEERING STANDARDS</span>
               <h2 className="manifesto-title">Code Born from Precision</h2>
@@ -452,29 +453,29 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="precision-grid-four">
-            <div className="precision-card reveal-on-scroll reveal-delay-1">
+          <div className="precision-grid-four reveal-stagger-group">
+            <div className="precision-card">
               <span className="precision-num">[ 01 ]</span>
               <h4 className="precision-card-title">Strict Type Safety</h4>
               <p className="precision-card-desc">
                 Zero implicit any, rigorous TypeScript interfaces, and end-to-end schema validation to prevent runtime surprises.
               </p>
             </div>
-            <div className="precision-card reveal-on-scroll reveal-delay-2">
+            <div className="precision-card">
               <span className="precision-num">[ 02 ]</span>
               <h4 className="precision-card-title">Micro-Latency Execution</h4>
               <p className="precision-card-desc">
                 Optimized bundle footprints, memoized component trees, streaming SSR, and lean API endpoints.
               </p>
             </div>
-            <div className="precision-card reveal-on-scroll reveal-delay-3">
+            <div className="precision-card">
               <span className="precision-num">[ 03 ]</span>
               <h4 className="precision-card-title">Defensive Architecture</h4>
               <p className="precision-card-desc">
                 Sanitized request payloads, helmet headers, strict CORS, rate limiting, and centralized error handling.
               </p>
             </div>
-            <div className="precision-card reveal-on-scroll reveal-delay-4">
+            <div className="precision-card">
               <span className="precision-num">[ 04 ]</span>
               <h4 className="precision-card-title">Universal Responsiveness</h4>
               <p className="precision-card-desc">
@@ -491,7 +492,7 @@ export const HomePage: React.FC = () => {
           -------------------------------------------------------------------- */}
       <section id="skills" className="capabilities-grid-section">
         <div className="capabilities-container">
-          <div className="section-title-center reveal-on-scroll">
+          <div className="section-title-center reveal-fade-up">
             <span className="section-subtitle-tag">ARSENAL & SERVICES</span>
             <h2 className="section-header-title">Technical Capabilities</h2>
             <p className="section-header-desc">
@@ -499,9 +500,9 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="capabilities-four-grid">
-            {capabilities.map((cap, idx) => (
-              <div key={cap.number} className={`capability-luxury-card reveal-on-scroll reveal-delay-${idx + 1}`}>
+          <div className="capabilities-four-grid reveal-stagger-group">
+            {capabilities.map((cap) => (
+              <div key={cap.number} className="capability-luxury-card">
                 <div className="cap-header-row">
                   <span className="cap-number-badge">{cap.number}</span>
                   <span className="cap-corner-star">✦</span>
@@ -527,7 +528,7 @@ export const HomePage: React.FC = () => {
           -------------------------------------------------------------------- */}
       <section className="dual-banners-section">
         <div className="dual-banners-container">
-          <div className="banner-card banner-card-a reveal-on-scroll reveal-delay-1">
+          <div className="banner-card banner-card-a reveal-scale-up reveal-delay-1">
             <div className="banner-overlay-dark" />
             <div className="banner-content">
               <span className="banner-tag">HIGH-THROUGHPUT WEB APPS</span>
@@ -538,7 +539,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="banner-card banner-card-b reveal-on-scroll reveal-delay-2">
+          <div className="banner-card banner-card-b reveal-scale-up reveal-delay-2">
             <div className="banner-overlay-dark" />
             <div className="banner-content">
               <span className="banner-tag">A NEW EXPRESSION OF DESIGN</span>
@@ -557,10 +558,10 @@ export const HomePage: React.FC = () => {
           -------------------------------------------------------------------- */}
       <section id="contact" className="cinematic-cta-section">
         <div className="cta-container">
-          <div className="cta-spotlight-card reveal-on-scroll">
+          <div className="cta-spotlight-card reveal-scale-up">
             <div className="cta-spotlight-halo" aria-hidden="true" />
 
-            <div className="cta-card-header reveal-on-scroll reveal-delay-1">
+            <div className="cta-card-header reveal-fade-up reveal-delay-1">
               <span className="cta-kicker">INITIATE COLLABORATION</span>
               <h2 className="cta-main-title">Ready to build something extraordinary?</h2>
               <p className="cta-subtitle">
@@ -569,7 +570,7 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="cta-form-wrapper reveal-on-scroll reveal-delay-2">
+            <div className="cta-form-wrapper reveal-fade-up reveal-delay-2">
               <form className="luxury-contact-form" onSubmit={handleSubmit}>
                 <div className="form-row-dual">
                   <div className="form-field">
@@ -649,12 +650,12 @@ export const HomePage: React.FC = () => {
           -------------------------------------------------------------------- */}
       <footer className="luxury-editorial-footer">
         {/* Subtle Giant Background Watermark */}
-        <div className="footer-watermark-text" aria-hidden="true">
+        <div className="footer-watermark-text reveal-fade-up" aria-hidden="true">
           ANKIT
         </div>
 
         <div className="footer-container">
-          <div className="footer-grid-top reveal-on-scroll">
+          <div className="footer-grid-top reveal-stagger-group">
             <div className="footer-brand-col">
               <a href="#hero" className="footer-logo-link">
                 <span className="footer-brand-name">
@@ -697,7 +698,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="footer-bottom-bar reveal-on-scroll reveal-delay-1">
+          <div className="footer-bottom-bar reveal-fade-up reveal-delay-2">
             <span className="footer-copy">
               &copy; {currentYear} Ankit Dev. All rights reserved. Built with React 19, TypeScript & Google Sans Flex.
             </span>
