@@ -1,0 +1,188 @@
+/* ==========================================================================
+   TYPOGRAPHY SYSTEM & REUSABLE TEXT STYLES (typography.css)
+   Reusable typography styles for Headings, Body Text, Paragraphs & UI labels.
+   Uses tokens defined in variables.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base Element Resets
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  color: var(--color-text-heading);
+  line-height: var(--line-height-tight);
+}
+
+p {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  color: var(--color-text-main);
+  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-base);
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-family-mono);
+}
+
+/* --------------------------------------------------------------------------
+   2. Headings & Display Styles
+   -------------------------------------------------------------------------- */
+.text-display {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tighter);
+  color: var(--color-text-heading);
+}
+
+.text-h1 {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-heading);
+}
+
+.text-h2 {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-heading);
+}
+
+.text-h3 {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-heading);
+}
+
+.text-h4 {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-heading);
+}
+
+/* --------------------------------------------------------------------------
+   3. Body Text & Paragraph Variants
+   -------------------------------------------------------------------------- */
+.text-body-lead {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-main);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-body-base {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-main);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-body-sm {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-caption {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   4. Specialized Cyber & UI Text Elements
+   -------------------------------------------------------------------------- */
+
+/* Multi-stop glowing cyber gradient text */
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.25));
+}
+
+/* Monospace uppercase telemetry section tag */
+.text-tag {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-purple-primary);
+  display: inline-block;
+}
+
+/* Monospace text */
+.text-mono {
+  font-family: var(--font-family-mono);
+}
+
+/* Interactive code chip */
+.text-code-chip {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  background: var(--color-bg-code);
+  border: 1px solid var(--color-border-subtle);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-heading);
+}
+
+/* Status colors */
+.text-success { color: var(--color-status-success); }
+.text-cyan { color: var(--color-cyan-primary); }
+.text-purple { color: var(--color-purple-primary); }
+.text-muted { color: var(--color-text-muted); }
+
+/* Text alignments */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* --------------------------------------------------------------------------
+   5. Responsive Typography Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .text-h1 {
+    font-size: var(--font-size-4xl);
+  }
+  .text-h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .text-h1 {
+    font-size: 2.125rem; /* 34px */
+  }
+  .text-h2 {
+    font-size: 1.75rem;  /* 28px */
+  }
+  .text-body-lead {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 420px) {
+  .text-h1 {
+    font-size: 1.75rem; /* 28px */
+  }
+}
