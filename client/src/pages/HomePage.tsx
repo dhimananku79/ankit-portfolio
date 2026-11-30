@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react'
+import logoImg from '../assets/images/hero.png'
+import fullstackImg from '../assets/images/fullstack.png'
 import { AiHeroOrb } from '../components'
 import { useScrollReveal, useSmoothScroll } from '../hooks'
 import '../styles/pages/HomePage.css'
@@ -11,6 +13,7 @@ interface Project {
   liveUrl: string
   githubUrl: string
   badge: string
+  image?: string
 }
 
 interface CapabilityItem {
@@ -49,7 +52,6 @@ export const HomePage: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0)
   const [displayText, setDisplayText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
-  const [copiedTerminal, setCopiedTerminal] = useState(false)
 
   // Typewriter effect
   useEffect(() => {
@@ -74,12 +76,6 @@ export const HomePage: React.FC = () => {
     return () => clearTimeout(timeout)
   }, [displayText, isDeleting, roleIndex])
 
-  const copyTerminalCmd = () => {
-    navigator.clipboard.writeText('npx ankit-dev')
-    setCopiedTerminal(true)
-    setTimeout(() => setCopiedTerminal(false), 2200)
-  }
-
   const projects: Project[] = [
     {
       title: 'Fullstack E-Commerce Platform',
@@ -90,6 +86,7 @@ export const HomePage: React.FC = () => {
       liveUrl: '#',
       githubUrl: 'https://github.com',
       badge: 'FLAGSHIP 01',
+      image: fullstackImg,
     },
     {
       title: 'Task & Workspace Kanban Suite',
@@ -224,15 +221,7 @@ export const HomePage: React.FC = () => {
                 <span>Transmit Message</span>
               </a>
 
-              <button
-                type="button"
-                className="btn-luxury-terminal"
-                onClick={copyTerminalCmd}
-                title="Copy Terminal Dev Command"
-              >
-                <span className="terminal-dollar">$</span>
-                <span>{copiedTerminal ? 'Copied to Clipboard!' : 'npx ankit-dev'}</span>
-              </button>
+
             </div>
 
             {/* Metrics Telemetry Strip */}
@@ -389,9 +378,19 @@ export const HomePage: React.FC = () => {
             {projects.map((project) => (
               <div key={project.title} className="luxury-gallery-card">
                 <div className="card-media-frame">
-                  <div className="frame-overlay-glow" />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="card-media-image"
+                    />
+                  ) : (
+                    <>
+                      <div className="frame-overlay-glow" />
+                      <div className="frame-monogram-symbol">⚡</div>
+                    </>
+                  )}
                   <div className="frame-badge">{project.badge}</div>
-                  <div className="frame-monogram-symbol">⚡</div>
                 </div>
 
                 <div className="card-info-content">
@@ -633,8 +632,14 @@ export const HomePage: React.FC = () => {
                   </button>
 
                   <div className="contact-direct-chips">
-                    <span className="chip-item">📍 India (Remote Worldwide)</span>
-                    <span className="chip-item">✉️ ankit@example.com</span>
+                    <span className="chip-item">📍 India</span>
+                    <a
+                      href="mailto:dhimananku79@gmail.com"
+                      className="chip-item chip-link"
+                      title="Open email composer for dhimananku79@gmail.com"
+                    >
+                      ✉️ dhimananku79@gmail.com
+                    </a>
                     <span className="chip-item text-emerald">● Available for Hire</span>
                   </div>
                 </div>
@@ -657,10 +662,8 @@ export const HomePage: React.FC = () => {
         <div className="footer-container">
           <div className="footer-grid-top reveal-stagger-group">
             <div className="footer-brand-col">
-              <a href="#hero" className="footer-logo-link">
-                <span className="footer-brand-name">
-                  Ankit<span className="footer-dot">.</span>
-                </span>
+              <a href="#hero" className="footer-logo-link" title="Ankit Dev - Home">
+                <img src={logoImg} alt="Ankit Logo" className="footer-logo-img" />
               </a>
               <p className="footer-tagline">
                 Full Stack Software Engineer specializing in modern React 19 architectures,
@@ -700,12 +703,8 @@ export const HomePage: React.FC = () => {
 
           <div className="footer-bottom-bar reveal-fade-up reveal-delay-2">
             <span className="footer-copy">
-              &copy; {currentYear} Ankit Dev. All rights reserved. Built with React 19, TypeScript & Google Sans Flex.
-            </span>
-            <div className="footer-telemetry-badge">
-              <span className="badge-pulse-dot" />
-              <span>CORE v4.2 // ALL SYSTEMS NORMAL</span>
-            </div>
+              &copy; {currentYear} All rights reserved. Designed & developed with passion.            </span>
+
           </div>
         </div>
       </footer>

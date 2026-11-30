@@ -507,15 +507,15 @@ html.smooth-scroll-active {
 }
 
 /* --------------------------------------------------------------------------
-   2. SECTION 2: EDITORIAL SPLIT (Crisp High-Contrast Transition)
+   2. SECTION 2: EDITORIAL SPLIT (Crisp High-Contrast Architectural White)
    Mirrors "Where Logic Meets Architecture" from reference image
    -------------------------------------------------------------------------- */
 .editorial-story-section {
-  padding: 100px 24px;
-  background: #0c1018;
-  color: #ffffff;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 110px 24px;
+  background: #ffffff;
+  color: #0f172a;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .editorial-container {
@@ -526,7 +526,7 @@ html.smooth-scroll-active {
 
 .editorial-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.95fr 1.05fr;
   gap: 60px;
   align-items: center;
 }
@@ -536,10 +536,10 @@ html.smooth-scroll-active {
 }
 
 .visual-card-inner {
-  background: #111624;
+  background: #0d121c;
   border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6);
+  padding: 26px;
+  box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.25), 0 4px 16px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
   position: relative;
@@ -605,7 +605,7 @@ html.smooth-scroll-active {
 .editorial-text-group {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .editorial-kicker {
@@ -613,7 +613,7 @@ html.smooth-scroll-active {
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #facc15;
+  color: #b45309;
   text-transform: uppercase;
 }
 
@@ -623,7 +623,7 @@ html.smooth-scroll-active {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -631,7 +631,7 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 1.05rem;
   line-height: 1.75;
-  color: #94a3b8;
+  color: #475569;
   margin: 0;
 }
 
@@ -643,14 +643,22 @@ html.smooth-scroll-active {
 }
 
 .pillar-pill {
-  padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 18px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: var(--radius-full);
   font-family: var(--font-family-sans);
   font-size: 0.85rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-fast);
+}
+
+.pillar-pill:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 /* --------------------------------------------------------------------------
@@ -817,18 +825,35 @@ html.smooth-scroll-active {
 }
 
 /* --------------------------------------------------------------------------
-   4. SECTION 4: FEATURED PORTFOLIO SHOWCASE (3 Luxury Gallery Cards)
+   4. SECTION 4: FEATURED PORTFOLIO SHOWCASE (Luxury Off-White Gallery)
    Mirrors "Our Merchandise" 3-card gallery from reference image
    -------------------------------------------------------------------------- */
 .gallery-portfolio-section {
-  padding: 100px 24px;
-  background: #090c12;
+  padding: 110px 24px;
+  background: #f8fafc;
+  color: #0f172a;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .gallery-container {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
+}
+
+.gallery-portfolio-section .section-header-title {
+  color: #0f172a;
+}
+
+.gallery-portfolio-section .section-header-desc {
+  color: #475569;
+}
+
+.gallery-portfolio-section .section-kicker-badge {
+  background: rgba(180, 83, 9, 0.1);
+  border-color: rgba(180, 83, 9, 0.25);
+  color: #b45309;
 }
 
 .gallery-cards-grid {
@@ -838,37 +863,50 @@ html.smooth-scroll-active {
 }
 
 .luxury-gallery-card {
-  background: #11151e;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .luxury-gallery-card:hover {
   transform: translateY(-8px);
-  border-color: rgba(250, 204, 21, 0.4);
-  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(250, 204, 21, 0.15);
+  border-color: rgba(202, 138, 4, 0.5);
+  box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.16), 0 0 20px rgba(234, 179, 8, 0.15);
 }
 
 .card-media-frame {
   position: relative;
   height: 220px;
-  background: linear-gradient(135deg, #151a26 0%, #0d1117 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   overflow: hidden;
+}
+
+.card-media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.luxury-gallery-card:hover .card-media-image {
+  transform: scale(1.06);
 }
 
 .frame-overlay-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.18) 0%, transparent 70%);
 }
 
 .frame-badge {
@@ -876,8 +914,8 @@ html.smooth-scroll-active {
   top: 14px;
   right: 14px;
   padding: 4px 10px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius-full);
   font-family: var(--font-family-mono);
   font-size: 0.72rem;
@@ -889,7 +927,7 @@ html.smooth-scroll-active {
 .frame-monogram-symbol {
   font-size: 3rem;
   color: #facc15;
-  opacity: 0.85;
+  opacity: 0.9;
   filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.5));
   transition: transform 0.3s ease;
 }
@@ -904,13 +942,14 @@ html.smooth-scroll-active {
   flex-direction: column;
   flex: 1;
   gap: 12px;
+  background: #ffffff;
 }
 
 .card-subtitle {
   font-family: var(--font-family-sans);
   font-size: 0.8rem;
-  font-weight: 600;
-  color: #00e599;
+  font-weight: 700;
+  color: #059669;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -919,7 +958,7 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   line-height: 1.3;
 }
@@ -928,7 +967,7 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0;
   flex: 1;
 }
@@ -942,12 +981,13 @@ html.smooth-scroll-active {
 
 .card-tag-chip {
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: var(--radius-full);
   font-family: var(--font-family-sans);
   font-size: 0.75rem;
-  color: #cbd5e1;
+  font-weight: 500;
+  color: #334155;
 }
 
 .card-actions-row {
@@ -955,7 +995,7 @@ html.smooth-scroll-active {
   gap: 10px;
   margin-top: 14px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #f1f5f9;
 }
 
 .card-action-link {
@@ -974,20 +1014,28 @@ html.smooth-scroll-active {
 }
 
 .primary-action {
-  background: rgba(250, 204, 21, 0.12);
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  color: #facc15;
+  background: #0f172a;
+  border: 1px solid #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
 }
 
 .primary-action:hover {
-  background: #facc15;
-  color: #0b0d10;
+  background: #ca8a04;
+  border-color: #ca8a04;
+  color: #ffffff;
 }
 
 .ghost-action {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.ghost-action:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .ghost-action:hover {
@@ -1001,15 +1049,15 @@ html.smooth-scroll-active {
 }
 
 /* --------------------------------------------------------------------------
-   5. SECTION 5: PRECISION MANIFESTO (Editorial Split Grid)
+   5. SECTION 5: PRECISION MANIFESTO (Pure Architectural White & Slate)
    Mirrors "A Fragrance Born from Precision" from reference image
    -------------------------------------------------------------------------- */
 .precision-manifesto-section {
-  padding: 100px 24px;
-  background: #0c1018;
-  color: #ffffff;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 110px 24px;
+  background: #ffffff;
+  color: #0f172a;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .manifesto-container {
@@ -1025,7 +1073,7 @@ html.smooth-scroll-active {
   align-items: flex-end;
   margin-bottom: 60px;
   padding-bottom: 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .manifesto-kicker {
@@ -1033,7 +1081,7 @@ html.smooth-scroll-active {
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #facc15;
+  color: #b45309;
   text-transform: uppercase;
   display: block;
   margin-bottom: 10px;
@@ -1045,7 +1093,7 @@ html.smooth-scroll-active {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -1053,7 +1101,7 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 1.1rem;
   line-height: 1.75;
-  color: #94a3b8;
+  color: #475569;
   margin: 0;
 }
 
@@ -1067,31 +1115,32 @@ html.smooth-scroll-active {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px;
-  background: #111624;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  padding: 26px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .precision-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(250, 204, 21, 0.4);
-  box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.5), 0 0 20px rgba(250, 204, 21, 0.12);
+  transform: translateY(-5px);
+  border-color: rgba(202, 138, 4, 0.45);
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12), 0 0 16px rgba(234, 179, 8, 0.12);
 }
 
 .precision-num {
   font-family: var(--font-family-mono);
   font-size: 0.8rem;
   font-weight: 700;
-  color: #facc15;
+  color: #b45309;
 }
 
 .precision-card-title {
   font-family: var(--font-family-sans);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -1099,23 +1148,40 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 0.92rem;
   line-height: 1.6;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   6. SECTION 6: CAPABILITIES GRID (4 Clean Cards)
+   6. SECTION 6: CAPABILITIES GRID (Soft Ice Porcelain with Refined Cards)
    Mirrors "What Makes Fragrance Different" from reference image
    -------------------------------------------------------------------------- */
 .capabilities-grid-section {
-  padding: 100px 24px;
-  background: #090c12;
+  padding: 110px 24px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .capabilities-container {
   width: 100%;
   max-width: 1380px;
   margin: 0 auto;
+}
+
+.capabilities-grid-section .section-header-title {
+  color: #0f172a;
+}
+
+.capabilities-grid-section .section-header-desc {
+  color: #475569;
+}
+
+.capabilities-grid-section .section-kicker-badge {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: #059669;
 }
 
 .capabilities-four-grid {
@@ -1125,19 +1191,21 @@ html.smooth-scroll-active {
 }
 
 .capability-luxury-card {
-  background: #11151e;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
   border-radius: 20px;
   padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .capability-luxury-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(0, 229, 153, 0.4);
+  border-color: rgba(5, 150, 105, 0.5);
+  box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.12), 0 0 16px rgba(16, 185, 129, 0.15);
 }
 
 .cap-header-row {
@@ -1150,14 +1218,14 @@ html.smooth-scroll-active {
   font-family: var(--font-family-mono);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--color-emerald-primary);
-  background: rgba(0, 229, 153, 0.1);
+  color: #059669;
+  background: rgba(5, 150, 105, 0.1);
   padding: 4px 10px;
   border-radius: 8px;
 }
 
 .cap-corner-star {
-  color: var(--color-amber-primary);
+  color: #d97706;
   font-size: 1.1rem;
 }
 
@@ -1165,7 +1233,7 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 1.2rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -1173,7 +1241,7 @@ html.smooth-scroll-active {
   font-family: var(--font-family-sans);
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0;
   flex: 1;
 }
@@ -1186,13 +1254,14 @@ html.smooth-scroll-active {
 }
 
 .cap-tag-chip {
-  padding: 3px 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 3px 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: var(--radius-full);
   font-family: var(--font-family-sans);
   font-size: 0.72rem;
-  color: #cbd5e1;
+  font-weight: 500;
+  color: #334155;
 }
 
 /* --------------------------------------------------------------------------
@@ -1477,6 +1546,20 @@ html.smooth-scroll-active {
   color: #94a3b8;
 }
 
+.chip-link {
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition-fast), text-shadow var(--transition-fast), transform var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+}
+
+.chip-link:hover {
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+  transform: translateY(-1px);
+}
+
 /* --------------------------------------------------------------------------
    9. SECTION 9: LUXURY FOOTER WITH WATERMARK TYPOGRAPHY
    Mirrors the deep black footer with oversized watermark in reference image
@@ -1539,18 +1622,20 @@ html.smooth-scroll-active {
 }
 
 .footer-logo-img {
-  height: 48px;
+  height: 76px;
   width: auto;
-  max-width: 180px;
+  max-width: 320px;
   object-fit: contain;
   display: block;
+  transform: scale(1.4);
+  transform-origin: left center;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
   transition: transform var(--transition-fast), filter var(--transition-fast);
 }
 
 .footer-logo-link:hover .footer-logo-img {
-  transform: translateY(-2px);
-  filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.4));
+  transform: translateY(-2px) scale(1.45);
+  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.55));
 }
 
 .footer-brand-name {
