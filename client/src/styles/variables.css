@@ -9,9 +9,9 @@
      ======================================================================== */
   
   /* Font Families */
-  --font-family-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-family-display: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-sans: 'Google Sans Flex', sans-serif;
+  --font-family-mono: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-display: 'Google Sans Flex', sans-serif;
 
   /* Font Sizes (Modular Scale) */
   --font-size-xs: 0.75rem;       /* 12px - Small captions, tags, telemetry */
@@ -70,29 +70,30 @@
   --color-blue-primary: #3b82f6;
   --color-pink-primary: #ec4899;
 
-  /* Devix & Luxury Cinematic Palette */
-  --color-emerald-primary: #00e599;
-  --color-emerald-hover: #10f0a5;
-  --color-emerald-glow: rgba(0, 229, 153, 0.4);
-  --color-emerald-bg: rgba(0, 229, 153, 0.08);
-  --color-emerald-border: rgba(0, 229, 153, 0.3);
+  /* Devix & Luxury Cinematic Palette (Strict Black, White & Amber/Gold) */
+  --color-emerald-primary: #facc15;
+  --color-emerald-hover: #eab308;
+  --color-emerald-glow: rgba(250, 204, 21, 0.4);
+  --color-emerald-bg: rgba(250, 204, 21, 0.08);
+  --color-emerald-border: rgba(250, 204, 21, 0.3);
 
   --color-amber-primary: #facc15;
+  --color-amber-hover: #ca8a04;
   --color-amber-glow: rgba(250, 204, 21, 0.45);
   --color-amber-bg: rgba(250, 204, 21, 0.1);
   --color-amber-border: rgba(250, 204, 21, 0.35);
 
   --gradient-spotlight: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.12) 0%, rgba(11, 14, 20, 0.96) 75%);
-  --gradient-spotlight-emerald: radial-gradient(circle at 50% 25%, rgba(0, 229, 153, 0.18) 0%, rgba(11, 14, 20, 0.98) 70%);
+  --gradient-spotlight-emerald: radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.18) 0%, rgba(11, 14, 20, 0.98) 70%);
   --gradient-spotlight-gold: radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.16) 0%, rgba(11, 14, 20, 0.98) 70%);
   --gradient-gold: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
   --gradient-editorial-dark: linear-gradient(180deg, #0b0e14 0%, #111520 100%);
 
   /* Semantic Status Colors */
-  --color-status-success: #00e599;
-  --color-status-success-glow: rgba(0, 229, 153, 0.35);
-  --color-status-success-bg: rgba(0, 229, 153, 0.1);
-  --color-status-success-border: rgba(0, 229, 153, 0.3);
+  --color-status-success: #facc15;
+  --color-status-success-glow: rgba(250, 204, 21, 0.35);
+  --color-status-success-bg: rgba(250, 204, 21, 0.1);
+  --color-status-success-border: rgba(250, 204, 21, 0.3);
 
   --color-status-warning: #facc15;
   --color-status-warning-bg: rgba(250, 204, 21, 0.1);
@@ -102,14 +103,14 @@
   --color-status-error-bg: rgba(239, 68, 68, 0.12);
   --color-status-error-border: rgba(239, 68, 68, 0.35);
 
-  --color-status-info: #38bdf8;
+  --color-status-info: #facc15;
 
   /* Gradients */
-  --gradient-brand: linear-gradient(135deg, #facc15 0%, #ca8a04 50%, #00e599 100%);
-  --gradient-text: linear-gradient(135deg, #ffffff 15%, #facc15 60%, #00e599 100%);
-  --gradient-cyan: linear-gradient(135deg, #38bdf8 0%, #00e599 100%);
+  --gradient-brand: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+  --gradient-text: linear-gradient(135deg, #ffffff 20%, #facc15 100%);
+  --gradient-cyan: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
   --gradient-purple: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
-  --gradient-glow-beam: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.7) 35%, rgba(0, 229, 153, 0.7) 65%, transparent 100%);
+  --gradient-glow-beam: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.8) 50%, transparent 100%);
 
   /* ========================================================================
      3. SPACING & LAYOUT TOKENS

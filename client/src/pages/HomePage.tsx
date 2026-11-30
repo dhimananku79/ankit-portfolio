@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import logoImg from '../assets/images/hero.png'
 import fullstackImg from '../assets/images/fullstack.png'
+import taskWorkspaceImg from '../assets/images/Task & Workspace.png'
+import quantumPortfolioImg from '../assets/images/Quantum Portfolio.png'
 import { AiHeroOrb } from '../components'
 import { useScrollReveal, useSmoothScroll } from '../hooks'
 import '../styles/pages/HomePage.css'
@@ -97,6 +99,7 @@ export const HomePage: React.FC = () => {
       liveUrl: '#',
       githubUrl: 'https://github.com',
       badge: 'APP 02',
+      image: taskWorkspaceImg,
     },
     {
       title: 'Quantum Portfolio & Telemetry Hub',
@@ -107,6 +110,7 @@ export const HomePage: React.FC = () => {
       liveUrl: '#',
       githubUrl: 'https://github.com',
       badge: 'SYSTEM 03',
+      image: quantumPortfolioImg,
     },
   ]
 
@@ -552,98 +556,125 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* --------------------------------------------------------------------
-          SECTION 8: CINEMATIC SPOTLIGHT CTA & CONTACT FORM
-          Mirrors "Ready to experience your emotion?" from reference image
+          SECTION 8: CINEMATIC SPOTLIGHT CTA & CONTACT SECTION
+          Elevated Architectural Split: Direct Touchpoints & Glass Terminal
           -------------------------------------------------------------------- */}
       <section id="contact" className="cinematic-cta-section">
         <div className="cta-container">
-          <div className="cta-spotlight-card reveal-scale-up">
-            <div className="cta-spotlight-halo" aria-hidden="true" />
+          <div className="cta-modern-shell reveal-scale-up">
+            <div className="cta-ambient-mesh" aria-hidden="true" />
 
-            <div className="cta-card-header reveal-fade-up reveal-delay-1">
-              <span className="cta-kicker">INITIATE COLLABORATION</span>
-              <h2 className="cta-main-title">Ready to build something extraordinary?</h2>
-              <p className="cta-subtitle">
-                Have a project in mind, need a full stack engineer, or want to explore an opportunity?
-                Send a message directly through the secure terminal below.
-              </p>
-            </div>
-
-            <div className="cta-form-wrapper reveal-fade-up reveal-delay-2">
-              <form className="luxury-contact-form" onSubmit={handleSubmit}>
-                <div className="form-row-dual">
-                  <div className="form-field">
-                    <label htmlFor="name" className="field-label">Your Name</label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      placeholder="e.g. John Doe"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="luxury-input"
-                    />
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="email" className="field-label">Your Email</label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="e.g. john@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="luxury-input"
-                    />
-                  </div>
+            <div className="cta-split-layout">
+              {/* Left Column: Direct Outreach & Status Manifesto */}
+              <div className="cta-left-panel reveal-slide-left">
+                <div className="cta-badge-pill">
+                  <span className="cta-dot-live" />
+                  <span>AVAILABLE FOR NEW PROJECTS</span>
                 </div>
 
-                <div className="form-field">
-                  <label htmlFor="message" className="field-label">Your Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    placeholder="Tell me about your project, timeline, or inquiry..."
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    className="luxury-textarea"
-                  />
-                </div>
+                <h2 className="cta-hero-heading">
+                  Let’s architect <span className="highlight-gradient">something remarkable</span> together.
+                </h2>
 
-                {formStatus.message && (
-                  <div className={`form-status-alert ${formStatus.state}`}>
-                    {formStatus.message}
-                  </div>
-                )}
+                <p className="cta-hero-lead">
+                  Whether you're developing a high-throughput backend, crafting a polished fullstack platform,
+                  or refining modern web architecture, let's connect and build it right.
+                </p>
 
-                <div className="form-submit-row">
-                  <button
-                    type="submit"
-                    className="btn-luxury-submit"
-                    disabled={formStatus.state === 'loading'}
+                {/* Direct Touchpoints (Clean Minimal Links) */}
+                <div className="cta-touchpoints-clean">
+                  <a
+                    href="mailto:dhimananku79@gmail.com"
+                    className="touchpoint-clean-row"
+                    title="Send an email to dhimananku79@gmail.com"
                   >
-                    <span>{formStatus.state === 'loading' ? 'Transmitting...' : 'Send Message'}</span>
-                    <span className="submit-arrow">↗</span>
-                  </button>
+                    <span className="touchpoint-bullet">✉️</span>
+                    <span className="touchpoint-clean-text">dhimananku79@gmail.com</span>
+                    <span className="touchpoint-clean-arrow">↗</span>
+                  </a>
 
-                  <div className="contact-direct-chips">
-                    <span className="chip-item">📍 India</span>
-                    <a
-                      href="mailto:dhimananku79@gmail.com"
-                      className="chip-item chip-link"
-                      title="Open email composer for dhimananku79@gmail.com"
-                    >
-                      ✉️ dhimananku79@gmail.com
-                    </a>
-                    <span className="chip-item text-emerald">● Available for Hire</span>
+                  <div className="touchpoint-clean-row static">
+                    <span className="touchpoint-bullet">📍</span>
+                    <span className="touchpoint-clean-text">India · IST (UTC+5:30)</span>
+                    <span className="touchpoint-clean-badge">Remote / Hybrid</span>
                   </div>
                 </div>
-              </form>
+              </div>
+
+              {/* Right Column: Clean Direct Form */}
+              <div className="cta-right-panel reveal-slide-right">
+                <div className="cta-form-clean">
+                  <h3 className="form-clean-title">Send a Direct Message</h3>
+                  <p className="form-clean-desc">Fill in the details below and I'll get back to you promptly.</p>
+
+                  <form className="luxury-contact-form" onSubmit={handleSubmit}>
+                    <div className="form-row-dual">
+                      <div className="form-field">
+                        <label htmlFor="name" className="field-label">Your Name</label>
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          placeholder="e.g. John Doe"
+                          value={formData.name}
+                          onChange={handleChange}
+                          required
+                          className="luxury-input"
+                        />
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="email" className="field-label">Your Email</label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="e.g. john@example.com"
+                          value={formData.email}
+                          onChange={handleChange}
+                          required
+                          className="luxury-input"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="form-field">
+                      <label htmlFor="message" className="field-label">Project Details & Inquiry</label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={4}
+                        placeholder="Tell me about your goals, stack, scope, or timeline..."
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                        className="luxury-textarea"
+                      />
+                    </div>
+
+                    {formStatus.message && (
+                      <div className={`form-status-alert ${formStatus.state}`}>
+                        {formStatus.message}
+                      </div>
+                    )}
+
+                    <div className="form-submit-row">
+                      <button
+                        type="submit"
+                        className="btn-luxury-submit"
+                        disabled={formStatus.state === 'loading'}
+                      >
+                        <span>{formStatus.state === 'loading' ? 'Transmitting...' : 'Send Message'}</span>
+                        <span className="submit-arrow">↗</span>
+                      </button>
+
+                      <div className="terminal-footer-hint">
+                        <span>Direct to inbox · No spam</span>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
             </div>
           </div>
         </div>

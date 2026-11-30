@@ -17,6 +17,11 @@ html.smooth-scroll-active {
 
 *, *:before, *:after {
   box-sizing: inherit;
+  font-family: 'Google Sans Flex', sans-serif;
+}
+
+body, button, input, textarea, select {
+  font-family: 'Google Sans Flex', sans-serif !important;
 }
 
 body {
@@ -25,7 +30,7 @@ body {
   min-height: 100vh;
   background-color: var(--color-bg-base);
   color: var(--color-text-main);
-  font-family: var(--font-family-sans);
+  font-family: 'Google Sans Flex', sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-image: radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.04), transparent 50%);
