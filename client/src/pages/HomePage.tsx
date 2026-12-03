@@ -51,7 +51,7 @@ export const HomePage: React.FC = () => {
 
   const [formData, setFormData] = useState<FormDataState>({ name: '', email: '', message: '' })
   const [formStatus, setFormStatus] = useState<FormStatusState>({ state: 'idle', message: '' })
-  const [roleIndex, setRoleIndex] = useState(0)
+  const [roleIndex, setRoleIndex] = useState<number>(0)
   const [displayText, setDisplayText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
 
@@ -70,7 +70,7 @@ export const HomePage: React.FC = () => {
         setDisplayText(currentRole.substring(0, displayText.length - 1))
         if (displayText.length === 0) {
           setIsDeleting(false)
-          setRoleIndex((prev) => (prev + 1) % roles.length)
+          setRoleIndex((prev: number) => (prev + 1) % roles.length)
         }
       }
     }, speed)
@@ -147,7 +147,7 @@ export const HomePage: React.FC = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    setFormData((prev: FormDataState) => ({ ...prev, [name]: value }))
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
