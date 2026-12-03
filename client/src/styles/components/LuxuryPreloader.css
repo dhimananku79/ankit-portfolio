@@ -1,0 +1,320 @@
+/* ==========================================================================
+   LUXURY ARCHITECTURAL PRELOADER (LuxuryPreloader.css)
+   Strict Black, White & Golden Amber (#facc15) Split-Curtain Reveal
+   ========================================================================== */
+
+.luxury-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.luxury-preloader.is-exiting {
+  pointer-events: none;
+}
+
+/* Dual Split Architectural Obsidian Curtains */
+.preloader-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #07090e;
+  will-change: transform;
+  transition: transform 0.88s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1;
+}
+
+.preloader-curtain-top {
+  top: 0;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.16);
+}
+
+.preloader-curtain-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(250, 204, 21, 0.16);
+}
+
+.luxury-preloader.is-exiting .preloader-curtain-top {
+  transform: translateY(-102%);
+}
+
+.luxury-preloader.is-exiting .preloader-curtain-bottom {
+  transform: translateY(102%);
+}
+
+/* Central Golden Ambient Glow & Subtle Architectural Grid */
+.preloader-ambient-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.12) 0%, rgba(202, 138, 4, 0.04) 45%, transparent 72%);
+  filter: blur(28px);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-preloader.is-exiting .preloader-ambient-glow {
+  opacity: 0;
+  transform: scale(1.35);
+}
+
+/* Expanding Golden Center Seam Line on Exit */
+.preloader-seam-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.85) 50%, transparent 100%);
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 3;
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+}
+
+.luxury-preloader.is-completing .preloader-seam-flash {
+  transform: scaleX(1);
+  opacity: 0.9;
+}
+
+.luxury-preloader.is-exiting .preloader-seam-flash {
+  opacity: 0;
+}
+
+/* Center Stage Content */
+.preloader-stage {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.4s ease;
+}
+
+.luxury-preloader.is-exiting .preloader-stage {
+  opacity: 0;
+  transform: scale(0.92) translateY(-10px);
+  filter: blur(6px);
+}
+
+/* Rotating Orbital Crest & Monogram */
+.preloader-emblem {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: preloaderEmblemIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes preloaderEmblemIn {
+  from {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.preloader-rings-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.preloader-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.25;
+}
+
+.preloader-ring-progress {
+  fill: none;
+  stroke: url(#preloaderGoldGrad);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
+}
+
+.preloader-ring-inner {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.32);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+  transform-origin: 50% 50%;
+  animation: preloaderSpinReverse 9s linear infinite;
+}
+
+@keyframes preloaderSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.preloader-monogram {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.14), rgba(15, 20, 32, 0.92));
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.08), 0 0 24px rgba(250, 204, 21, 0.16);
+}
+
+.preloader-monogram-letter {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 20%, #facc15 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.preloader-monogram-star {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 0.65rem;
+  color: #facc15;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
+  animation: preloaderStarTwinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes preloaderStarTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.25) rotate(22deg); opacity: 1; }
+}
+
+/* Brand & Status Copy */
+.preloader-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.preloader-brand-name {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: #ffffff;
+  text-transform: uppercase;
+  animation: preloaderTextSlide 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes preloaderTextSlide {
+  from {
+    opacity: 0;
+    letter-spacing: 0.65em;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.42em;
+    transform: translateY(0);
+  }
+}
+
+.preloader-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.preloader-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+}
+
+.preloader-percent {
+  color: #facc15;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 3.1em;
+  text-align: right;
+}
+
+/* Precision Bottom Hairline Bar */
+.preloader-bar-shell {
+  width: min(240px, 68vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ca8a04 0%, #facc15 70%, #ffffff 100%);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+  transition: width 0.08s linear;
+}
+
+/* Main App Reveal Wrapper Coordination */
+.app-content-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-content-shell.is-preloading {
+  opacity: 0.92;
+  transform: scale(0.985);
+}
+
+.app-content-shell.is-entered {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-curtain,
+  .preloader-stage,
+  .app-content-shell {
+    transition-duration: 0.2s !important;
+  }
+  .preloader-ring-inner,
+  .preloader-monogram-star {
+    animation: none !important;
+  }
+}

@@ -3,7 +3,9 @@ import logoImg from '../assets/images/hero.png'
 import fullstackImg from '../assets/images/fullstack.png'
 import taskWorkspaceImg from '../assets/images/Task & Workspace.png'
 import quantumPortfolioImg from '../assets/images/Quantum Portfolio.png'
-import { AiHeroOrb } from '../components'
+import leftBannerImg from '../assets/images/left-image.png'
+import rightBannerImg from '../assets/images/right-image.png'
+import { HeroShowcase } from '../components'
 import { useScrollReveal, useSmoothScroll } from '../hooks'
 import '../styles/pages/HomePage.css'
 
@@ -250,7 +252,7 @@ export const HomePage: React.FC = () => {
 
           {/* Right 3D Centerpiece */}
           <div className="hero-centerpiece-column hero-animate-in hero-delay-3">
-            <AiHeroOrb />
+            <HeroShowcase />
           </div>
         </div>
       </section>
@@ -532,6 +534,7 @@ export const HomePage: React.FC = () => {
       <section className="dual-banners-section">
         <div className="dual-banners-container">
           <div className="banner-card banner-card-a reveal-scale-up reveal-delay-1">
+            <img src={leftBannerImg} alt="" className="banner-bg-image" aria-hidden="true" />
             <div className="banner-overlay-dark" />
             <div className="banner-content">
               <span className="banner-tag">HIGH-THROUGHPUT WEB APPS</span>
@@ -543,6 +546,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="banner-card banner-card-b reveal-scale-up reveal-delay-2">
+            <img src={rightBannerImg} alt="" className="banner-bg-image" aria-hidden="true" />
             <div className="banner-overlay-dark" />
             <div className="banner-content">
               <span className="banner-tag">A NEW EXPRESSION OF DESIGN</span>
@@ -595,7 +599,7 @@ export const HomePage: React.FC = () => {
 
                   <div className="touchpoint-clean-row static">
                     <span className="touchpoint-bullet">📍</span>
-                    <span className="touchpoint-clean-text">India · IST (UTC+5:30)</span>
+                    <span className="touchpoint-clean-text">India</span>
                     <span className="touchpoint-clean-badge">Remote / Hybrid</span>
                   </div>
                 </div>
@@ -667,10 +671,6 @@ export const HomePage: React.FC = () => {
                         <span>{formStatus.state === 'loading' ? 'Transmitting...' : 'Send Message'}</span>
                         <span className="submit-arrow">↗</span>
                       </button>
-
-                      <div className="terminal-footer-hint">
-                        <span>Direct to inbox · No spam</span>
-                      </div>
                     </div>
                   </form>
                 </div>

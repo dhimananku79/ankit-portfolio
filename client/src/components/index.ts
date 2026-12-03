@@ -1,2 +1,5 @@
 export { default as Navbar } from './Navbar'
 export { default as AiHeroOrb } from './AiHeroOrb'
+export { default as HeroShowcase } from './HeroShowcase'
+export { default as LuxuryPreloader } from './LuxuryPreloader'
+export { default as QuantumCursor } from './QuantumCursor'

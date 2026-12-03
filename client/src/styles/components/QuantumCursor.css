@@ -1,0 +1,20 @@
+/* ==========================================================================
+   QUANTUM CURSOR & LUMINOUS TRAIL OVERLAY (QuantumCursor.css)
+   High-DPI fixed overlay synced with Black, White & Golden Amber (#facc15)
+   ========================================================================== */
+
+.quantum-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .quantum-cursor-canvas {
+    display: none !important;
+  }
+}
