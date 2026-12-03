@@ -438,6 +438,16 @@
 /* --------------------------------------------------------------------------
    7. RESPONSIVE BREAKPOINTS (Tablets & Phones)
    -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .header-nav {
+    gap: 24px;
+  }
+
+  .header-left {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .header-nav {
     display: none;
@@ -446,15 +456,34 @@
   .mobile-menu-btn {
     display: flex;
   }
+
+  .mobile-sheet-drawer {
+    top: max(12px, env(safe-area-inset-top));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 600px) {
-  .site-header {
+  .site-header,
+  .site-header.is-scrolled {
     height: 64px;
   }
 
   .header-container {
-    padding: 0 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .header-left {
+    min-width: 0;
+  }
+
+  .navbar-logo-img,
+  .site-header.is-scrolled .navbar-logo-img {
+    height: 40px;
+    max-width: 170px;
+    transform: scale(1.18);
   }
 
   .site-logo {
@@ -463,6 +492,15 @@
 
   .lets-talk-cta {
     display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-logo-img,
+  .site-header.is-scrolled .navbar-logo-img {
+    height: 36px;
+    max-width: 145px;
+    transform: scale(1.1);
   }
 }
 

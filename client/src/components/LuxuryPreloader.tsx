@@ -32,7 +32,7 @@ export const LuxuryPreloader: React.FC<LuxuryPreloaderProps> = ({
     document.body.style.overflow = 'hidden'
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const duration = reducedMotion ? 220 : 1450
+    const duration = reducedMotion ? 180 : 760
     const startTime = performance.now()
     let rafId = 0
     let completeTimer = 0
@@ -62,8 +62,8 @@ export const LuxuryPreloader: React.FC<LuxuryPreloaderProps> = ({
 
           exitTimer = window.setTimeout(() => {
             if (!cancelled) onComplete()
-          }, reducedMotion ? 220 : 900)
-        }, reducedMotion ? 60 : 200)
+          }, reducedMotion ? 180 : 660)
+        }, reducedMotion ? 50 : 120)
       }
     }
 

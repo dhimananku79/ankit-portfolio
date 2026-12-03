@@ -188,24 +188,35 @@
 }
 
 /* Responsive */
+@media (max-width: 1200px) {
+  .hero-showcase-stage {
+    max-width: 460px;
+    height: 440px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-showcase-stage {
     max-width: 440px;
-    height: 410px;
+    height: 400px;
   }
 }
 
 @media (max-width: 600px) {
   .hero-showcase-stage {
     max-width: 100%;
-    height: 365px;
+    height: 355px;
     border-radius: 22px;
   }
   .showcase-header {
     padding: 14px 16px 0 16px;
   }
+  .showcase-canvas-wrap {
+    min-height: 220px;
+  }
   .showcase-footer {
-    padding: 12px 14px 14px 14px;
+    padding: 10px 14px 14px 14px;
+    justify-content: center;
   }
   .showcase-mode-btn {
     padding: 5px 10px;
@@ -213,5 +224,23 @@
   }
   .showcase-hint {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-showcase-stage {
+    height: 325px;
+    border-radius: 18px;
+  }
+  .showcase-status-pill {
+    padding: 4px 10px;
+  }
+  .showcase-status-label {
+    font-size: 0.62rem;
+  }
+  .showcase-mode-btn {
+    padding: 5px 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
   }
 }

@@ -9,6 +9,8 @@
 html {
   scroll-behavior: smooth;
   box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 html.smooth-scroll-active {
@@ -35,7 +37,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-image: radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.04), transparent 50%);
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 #root {

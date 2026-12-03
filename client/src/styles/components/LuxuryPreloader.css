@@ -6,6 +6,7 @@
 .luxury-preloader {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   z-index: 10000;
   pointer-events: all;
   display: flex;
@@ -27,7 +28,7 @@
   height: 50.5%;
   background: #07090e;
   will-change: transform;
-  transition: transform 0.88s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: transform 0.64s cubic-bezier(0.77, 0, 0.175, 1);
   z-index: 1;
 }
 

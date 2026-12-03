@@ -15,7 +15,7 @@
   min-height: 100vh;
   background-color: var(--color-bg-base);
   color: var(--color-text-main);
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-family-sans);
 }
 
@@ -1875,9 +1875,60 @@ html.app-preloading .hero-animate-in {
 }
 
 /* --------------------------------------------------------------------------
-   10. RESPONSIVE BREAKPOINTS (Tablets & Phones)
+   10. RESPONSIVE BREAKPOINTS (Large, Laptop, Tablet/iPad, Phone & iPhone)
    -------------------------------------------------------------------------- */
+@media (min-width: 1536px) {
+  .hero-content-wrapper,
+  .editorial-container,
+  .sculpted-container,
+  .gallery-container,
+  .manifesto-container,
+  .capabilities-container,
+  .dual-banners-container,
+  .cta-container,
+  .footer-container {
+    max-width: 1440px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-content-wrapper {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+  }
+
+  .editorial-grid,
+  .sculpted-grid,
+  .cta-split-layout {
+    gap: 44px;
+  }
+
+  .cta-modern-shell {
+    padding: 50px 42px;
+  }
+}
+
 @media (max-width: 1024px) {
+  .cinematic-hero-section {
+    min-height: auto;
+    padding: 118px 24px 72px 24px;
+  }
+
+  .hero-spotlight-beam {
+    width: 100%;
+    max-width: 780px;
+    height: 480px;
+  }
+
+  .editorial-story-section,
+  .sculpted-dark-section,
+  .gallery-portfolio-section,
+  .precision-manifesto-section,
+  .capabilities-grid-section,
+  .cinematic-cta-section {
+    padding: 84px 24px;
+  }
+
   .cta-split-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1893,12 +1944,25 @@ html.app-preloading .hero-animate-in {
     text-align: center;
   }
 
+  .hero-left-column,
+  .hero-centerpiece-column,
+  .editorial-visual-card,
+  .editorial-text-group,
+  .sculpted-text-side,
+  .sculpted-visual-side,
+  .cta-left-panel,
+  .cta-right-panel,
+  .banner-card,
+  .footer-brand-col {
+    min-width: 0;
+  }
+
   .hero-left-column {
     align-items: center;
   }
 
   .hero-lead-text {
-    max-width: 100%;
+    max-width: 620px;
   }
 
   .hero-cta-group {
@@ -1937,6 +2001,19 @@ html.app-preloading .hero-animate-in {
 }
 
 @media (max-width: 768px) {
+  .editorial-story-section,
+  .sculpted-dark-section,
+  .gallery-portfolio-section,
+  .precision-manifesto-section,
+  .capabilities-grid-section,
+  .cinematic-cta-section {
+    padding: 72px 20px;
+  }
+
+  .dual-banners-section {
+    padding: 36px 20px 68px 20px;
+  }
+
   .manifesto-split-header {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1944,6 +2021,7 @@ html.app-preloading .hero-animate-in {
 
   .dual-banners-container {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .form-row-dual {
@@ -1951,33 +2029,156 @@ html.app-preloading .hero-animate-in {
   }
 
   .cta-modern-shell {
-    padding: 32px 20px;
+    padding: 32px 22px;
     border-radius: 24px;
   }
 
   .footer-grid-top {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-brand-col {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 640px) {
   .cinematic-hero-section {
-    padding-top: 110px;
+    padding: calc(92px + env(safe-area-inset-top)) 16px 56px 16px;
   }
 
-  .gallery-cards-grid {
-    grid-template-columns: 1fr;
+  .hero-main-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
   }
 
-  .precision-grid-four {
-    grid-template-columns: 1fr;
+  .hero-typewriter-box {
+    max-width: 100%;
+    padding: 8px 12px;
   }
 
-  .capabilities-four-grid {
-    grid-template-columns: 1fr;
+  .typewriter-role {
+    font-size: 0.9rem;
   }
 
+  .hero-lead-text {
+    font-size: 0.98rem;
+  }
+
+  .editorial-story-section,
+  .sculpted-dark-section,
+  .gallery-portfolio-section,
+  .precision-manifesto-section,
+  .capabilities-grid-section,
+  .cinematic-cta-section {
+    padding: 60px 16px;
+  }
+
+  .dual-banners-section {
+    padding: 28px 16px 56px 16px;
+  }
+
+  .visual-card-inner,
+  .sculpted-metric-card {
+    padding: 20px 16px;
+  }
+
+  .code-card-body {
+    font-size: 0.8rem;
+    overflow-x: auto;
+  }
+
+  .gallery-cards-grid,
+  .precision-grid-four,
+  .capabilities-four-grid,
   .hero-telemetry-row {
     grid-template-columns: 1fr;
+  }
+
+  .card-media-frame {
+    height: 195px;
+  }
+
+  .card-info-content {
+    padding: 20px;
+  }
+
+  .card-actions-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .banner-card {
+    height: auto;
+    min-height: 205px;
+    padding: 24px 20px;
+  }
+
+  .banner-title {
+    font-size: 1.18rem;
+  }
+
+  .cta-modern-shell {
+    padding: 26px 18px;
+    border-radius: 20px;
+  }
+
+  .touchpoint-clean-row {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    padding: 12px 14px;
+  }
+
+  .touchpoint-clean-text {
+    overflow-wrap: anywhere;
+  }
+
+  .luxury-editorial-footer {
+    padding: 68px 16px calc(32px + env(safe-area-inset-bottom)) 16px;
+  }
+
+  .footer-logo-img {
+    height: 54px;
+    max-width: 210px;
+    transform: scale(1.15);
+  }
+
+  .footer-logo-link:hover .footer-logo-img {
+    transform: translateY(-2px) scale(1.2);
+  }
+
+  .footer-watermark-text {
+    font-size: clamp(2.8rem, 17vw, 5.2rem);
+    bottom: 6px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-cta-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-luxury-primary,
+  .btn-luxury-ghost,
+  .btn-luxury-gold,
+  .btn-luxury-submit {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .metric-item {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .form-submit-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

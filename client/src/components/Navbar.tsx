@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import logoImg from '../assets/images/hero.png'
+import logoImg from '../assets/images/optimized/hero-logo.png'
 import '../styles/components/Navbar.css'
 
 interface NavItem {
@@ -107,7 +107,7 @@ export const Navbar: React.FC = () => {
               onClick={(e) => handleLinkClick('hero', e)}
               title="Ankit Dev - Home"
             >
-              <img src={logoImg} alt="Ankit Logo" className="navbar-logo-img" />
+              <img src={logoImg} alt="Ankit Logo" className="navbar-logo-img" decoding="async" loading="eager" />
             </a>
           </div>
 
@@ -203,7 +203,7 @@ export const Navbar: React.FC = () => {
               onClick={(e) => handleLinkClick('hero', e)}
               title="Ankit Dev - Home"
             >
-              <img src={logoImg} alt="Ankit Logo" className="navbar-logo-img small" />
+              <img src={logoImg} alt="Ankit Logo" className="navbar-logo-img small" decoding="async" />
             </a>
             <button
               type="button"

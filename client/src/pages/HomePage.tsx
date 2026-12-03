@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import logoImg from '../assets/images/hero.png'
-import fullstackImg from '../assets/images/fullstack.png'
-import taskWorkspaceImg from '../assets/images/Task & Workspace.png'
-import quantumPortfolioImg from '../assets/images/Quantum Portfolio.png'
-import leftBannerImg from '../assets/images/left-image.png'
-import rightBannerImg from '../assets/images/right-image.png'
+import logoImg from '../assets/images/optimized/hero-logo.png'
+import fullstackImg from '../assets/images/optimized/fullstack.jpg'
+import taskWorkspaceImg from '../assets/images/optimized/task-workspace.jpg'
+import quantumPortfolioImg from '../assets/images/optimized/quantum-portfolio.jpg'
+import leftBannerImg from '../assets/images/optimized/left-banner.jpg'
+import rightBannerImg from '../assets/images/optimized/right-banner.jpg'
 import { HeroShowcase } from '../components'
 import { useScrollReveal, useSmoothScroll } from '../hooks'
 import '../styles/pages/HomePage.css'
@@ -389,6 +389,8 @@ export const HomePage: React.FC = () => {
                       src={project.image}
                       alt={project.title}
                       className="card-media-image"
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <>
@@ -534,7 +536,7 @@ export const HomePage: React.FC = () => {
       <section className="dual-banners-section">
         <div className="dual-banners-container">
           <div className="banner-card banner-card-a reveal-scale-up reveal-delay-1">
-            <img src={leftBannerImg} alt="" className="banner-bg-image" aria-hidden="true" />
+            <img src={leftBannerImg} alt="" className="banner-bg-image" aria-hidden="true" loading="lazy" decoding="async" />
             <div className="banner-overlay-dark" />
             <div className="banner-content">
               <span className="banner-tag">HIGH-THROUGHPUT WEB APPS</span>
@@ -546,7 +548,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="banner-card banner-card-b reveal-scale-up reveal-delay-2">
-            <img src={rightBannerImg} alt="" className="banner-bg-image" aria-hidden="true" />
+            <img src={rightBannerImg} alt="" className="banner-bg-image" aria-hidden="true" loading="lazy" decoding="async" />
             <div className="banner-overlay-dark" />
             <div className="banner-content">
               <span className="banner-tag">A NEW EXPRESSION OF DESIGN</span>
@@ -694,7 +696,7 @@ export const HomePage: React.FC = () => {
           <div className="footer-grid-top reveal-stagger-group">
             <div className="footer-brand-col">
               <a href="#hero" className="footer-logo-link" title="Ankit Dev - Home">
-                <img src={logoImg} alt="Ankit Logo" className="footer-logo-img" />
+                <img src={logoImg} alt="Ankit Logo" className="footer-logo-img" loading="lazy" decoding="async" />
               </a>
               <p className="footer-tagline">
                 Full Stack Software Engineer specializing in modern React 19 architectures,
