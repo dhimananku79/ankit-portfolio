@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import logoImg from '../assets/images/optimized/hero-logo.png'
 import fullstackImg from '../assets/images/optimized/fullstack.jpg'
 import taskWorkspaceImg from '../assets/images/optimized/task-workspace.jpg'
 import quantumPortfolioImg from '../assets/images/optimized/quantum-portfolio.jpg'
 import leftBannerImg from '../assets/images/optimized/left-banner.jpg'
 import rightBannerImg from '../assets/images/optimized/right-banner.jpg'
-import { HeroShowcase } from '../components'
+import craftsmanShipImg from '../assets/images/optimized/craftsman_ship.jpg'
+import { ExperienceSection, HeroShowcase } from '../components'
 import { useScrollReveal, useSmoothScroll } from '../hooks'
 import '../styles/pages/HomePage.css'
 
@@ -21,7 +22,6 @@ interface Project {
 }
 
 interface CapabilityItem {
-  number: string
   title: string
   description: string
   tags: string[]
@@ -40,45 +40,32 @@ interface FormStatusState {
 
 const currentYear = new Date().getFullYear()
 
-const roles = [
-  'Full Stack Software Engineer',
-  'React 19 & High-Performance UI Builder',
-  'Scalable Node.js Backend Architect',
-  'Clean-Architecture Systems Creator',
-]
-
 export const HomePage: React.FC = () => {
   useSmoothScroll()
   useScrollReveal()
 
   const [formData, setFormData] = useState<FormDataState>({ name: '', email: '', message: '' })
   const [formStatus, setFormStatus] = useState<FormStatusState>({ state: 'idle', message: '' })
-  const [roleIndex, setRoleIndex] = useState<number>(0)
-  const [displayText, setDisplayText] = useState('')
-  const [isDeleting, setIsDeleting] = useState(false)
+  const [showScrollTop, setShowScrollTop] = useState<boolean>(false)
 
-  // Typewriter effect
   useEffect(() => {
-    const currentRole = roles[roleIndex]
-    const speed = isDeleting ? 30 : 65
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayText(currentRole.substring(0, displayText.length + 1))
-        if (displayText.length + 1 === currentRole.length) {
-          setTimeout(() => setIsDeleting(true), 2000)
-        }
+    const onScroll = () => {
+      const heroEl = document.getElementById('hero')
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect()
+        setShowScrollTop(rect.bottom <= 80)
       } else {
-        setDisplayText(currentRole.substring(0, displayText.length - 1))
-        if (displayText.length === 0) {
-          setIsDeleting(false)
-          setRoleIndex((prev: number) => (prev + 1) % roles.length)
-        }
+        setShowScrollTop(window.scrollY > 600)
       }
-    }, speed)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-    return () => clearTimeout(timeout)
-  }, [displayText, isDeleting, roleIndex])
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const projects: Project[] = [
     {
@@ -118,32 +105,28 @@ export const HomePage: React.FC = () => {
 
   const capabilities: CapabilityItem[] = [
     {
-      number: '01',
       title: 'Frontend Architecture',
       description:
-        'Building lightning-fast, accessible interfaces with React 19, TypeScript, modular styling, and pixel-perfect responsive layouts.',
-      tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Next.js'],
+        'Building lightning-fast, accessible interfaces with React.js, TypeScript, modular CSS, and pixel-perfect responsive layouts.',
+      tags: ['React.js', 'TypeScript', 'Vite', 'Modern CSS', 'Responsive UI'],
     },
     {
-      number: '02',
-      title: 'Backend & Microservices',
+      title: 'Backend & API Systems',
       description:
-        'Designing high-throughput RESTful APIs, robust middleware, secure authentication layers, and fault-tolerant server logic.',
-      tags: ['Node.js', 'Express.js', 'REST APIs', 'JWT Auth', 'WebSockets'],
+        'Designing structured MVC backends and high-throughput RESTful APIs using Laravel, CodeIgniter, and Node.js.',
+      tags: ['Laravel', 'Node.js', 'CodeIgniter', 'REST APIs', 'Auth & Security'],
     },
     {
-      number: '03',
-      title: 'Database & Data Modeling',
+      title: 'CMS & Custom Web Platforms',
       description:
-        'Architecting structured relational schemas and flexible document models with caching strategies for fast query execution.',
-      tags: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Indexing'],
+        'Delivering tailored WordPress websites, custom themes, plugin integrations, and database-driven business platforms.',
+      tags: ['WordPress', 'Custom Themes', 'MySQL', 'PostgreSQL', 'MongoDB'],
     },
     {
-      number: '04',
-      title: 'Performance & DevOps',
+      title: 'AI & Local LLM Engineering',
       description:
-        'Optimizing Core Web Vitals, code splitting, Docker containerization, CI/CD pipelines, and cloud hosting deployments.',
-      tags: ['Docker', 'Git & CI/CD', 'Web Vitals', 'Vercel / Cloud', 'Linux'],
+        'Experimenting with and building custom AI workflows, local model inference pipelines, and privacy-first LLM integrations.',
+      tags: ['Local LLM', 'Custom Models', 'Prompt Design', 'Git & CI/CD', 'Performance'],
     },
   ]
 
@@ -190,67 +173,56 @@ export const HomePage: React.FC = () => {
           SECTION 1: CINEMATIC DARK HERO WITH SPOTLIGHT BEAM
           -------------------------------------------------------------------- */}
       <section id="hero" className="cinematic-hero-section">
+        <div className="hero-grid-overlay" aria-hidden="true" />
         <div className="hero-spotlight-beam" aria-hidden="true" />
 
         <div className="hero-content-wrapper">
           <div className="hero-left-column">
             <div className="hero-tag-pill hero-animate-in hero-delay-1">
               <span className="hero-tag-dot" />
-              <span className="hero-tag-text">FULL STACK DEVELOPER</span>
+              <span className="hero-tag-text">FULL STACK ENGINEER &amp; ARCHITECT</span>
             </div>
 
             <h1 className="hero-main-title hero-animate-in hero-delay-2">
-              Crafting Scalable <br />
-              <span className="hero-highlight-gradient">Modern Web Systems</span>
+              Crafting Resilient <br />
+              Digital Products <br />
+              <span className="hero-highlight-gradient">From Concept to Scale.</span>
             </h1>
 
-            {/* Dynamic Typewriter Role */}
-            <div className="hero-typewriter-box hero-animate-in hero-delay-3">
-              <span className="typewriter-symbol">&gt;</span>
-              <span className="typewriter-role">{displayText}</span>
-              <span className="typewriter-blink">_</span>
-            </div>
-
-            <p className="hero-lead-text hero-animate-in hero-delay-4">
-              I am <strong className="text-white">Ankit</strong>, a full stack software engineer dedicated to crafting
-              ultra-fast, resilient web applications with <strong>React 19</strong>, <strong>TypeScript</strong>, and
-              scalable <strong>Node.js</strong> backends.
+            <p className="hero-lead-text hero-animate-in hero-delay-3">
+              Hi, I’m <strong className="text-white">Ankit</strong>. I design, build, and optimize high-throughput
+              digital systems—bridging intuitive frontend experiences with robust, fault-tolerant backend
+              architecture engineered to endure.
             </p>
 
-            <div className="hero-cta-group hero-animate-in hero-delay-5">
+            <div className="hero-cta-group hero-animate-in hero-delay-4">
               <a href="#projects" className="btn-luxury-primary">
-                <span>Explore Work</span>
+                <span>View Selected Work</span>
                 <span className="btn-arrow">↗</span>
               </a>
 
-              <a href="#contact" className="btn-luxury-ghost">
-                <span>Transmit Message</span>
+              <a href="#about" className="btn-luxury-ghost">
+                <span>Explore Philosophy</span>
               </a>
-
-
             </div>
 
-            {/* Metrics Telemetry Strip */}
-            <div className="hero-telemetry-row hero-animate-in hero-delay-6">
-              <div className="telemetry-box">
-                <span className="telemetry-idx">[ 01 ]</span>
-                <span className="telemetry-title">React 19 & TS</span>
-                <span className="telemetry-sub">Modular Architecture</span>
-              </div>
-              <div className="telemetry-box">
-                <span className="telemetry-idx">[ 02 ]</span>
-                <span className="telemetry-title">Node & APIs</span>
-                <span className="telemetry-sub">High-Throughput Services</span>
-              </div>
-              <div className="telemetry-box">
-                <span className="telemetry-idx">[ 03 ]</span>
-                <span className="telemetry-title">&lt; 100ms</span>
-                <span className="telemetry-sub">Optimized Latency</span>
-              </div>
+            <div className="hero-highlights-row hero-animate-in hero-delay-5">
+              <span className="hero-highlight-item">
+                <span className="hero-star-icon" aria-hidden="true">✦</span>
+                End-to-End Architecture
+              </span>
+              <span className="hero-highlight-item">
+                <span className="hero-star-icon" aria-hidden="true">✦</span>
+                High-Throughput Systems
+              </span>
+              <span className="hero-highlight-item">
+                <span className="hero-star-icon" aria-hidden="true">✦</span>
+                Modular Engineering
+              </span>
             </div>
           </div>
 
-          {/* Right 3D Centerpiece */}
+          {/* Right 3D Isometric Glass & Gold Sculpture */}
           <div className="hero-centerpiece-column hero-animate-in hero-delay-3">
             <HeroShowcase />
           </div>
@@ -266,24 +238,14 @@ export const HomePage: React.FC = () => {
           <div className="editorial-grid">
             {/* Left Architectural Feature Card */}
             <div className="editorial-visual-card reveal-slide-left">
-              <div className="visual-card-inner">
-                <div className="code-card-header">
-                  <div className="window-dots">
-                    <span className="dot dot-red" />
-                    <span className="dot dot-yellow" />
-                    <span className="dot dot-green" />
-                  </div>
-                  <span className="window-title">architecture.manifesto.ts</span>
-                </div>
-                <div className="code-card-body">
-                  <p className="code-line"><span className="code-kw">const</span> <span className="code-id">developer</span> = &#123;</p>
-                  <p className="code-line indent"><span className="code-prop">name</span>: <span className="code-str">'Ankit'</span>,</p>
-                  <p className="code-line indent"><span className="code-prop">role</span>: <span className="code-str">'Full Stack Engineer'</span>,</p>
-                  <p className="code-line indent"><span className="code-prop">focus</span>: [<span className="code-str">'Type-Safety'</span>, <span className="code-str">'Scalability'</span>, <span className="code-str">'Fluid UX'</span>],</p>
-                  <p className="code-line indent"><span className="code-prop">uptime</span>: <span className="code-num">99.99</span>,</p>
-                  <p className="code-line">&#125;;</p>
-                  <div className="code-badge-stamp">PRECISION ENGINEERED</div>
-                </div>
+              <div className="editorial-image-frame">
+                <img
+                  src={craftsmanShipImg}
+                  alt="Craftsmanship & Philosophy — Where Logic Meets Elegant Architecture"
+                  className="editorial-showcase-image"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
 
@@ -321,7 +283,7 @@ export const HomePage: React.FC = () => {
           <div className="sculpted-grid">
             <div className="sculpted-text-side reveal-slide-left">
               <div className="sculpted-tag">
-                <span className="sculpted-tag-icon">⚡</span>
+
                 <span>FULL STACK SPECIALIZATION</span>
               </div>
               <h2 className="sculpted-title">
@@ -462,28 +424,24 @@ export const HomePage: React.FC = () => {
 
           <div className="precision-grid-four reveal-stagger-group">
             <div className="precision-card">
-              <span className="precision-num">[ 01 ]</span>
               <h4 className="precision-card-title">Strict Type Safety</h4>
               <p className="precision-card-desc">
                 Zero implicit any, rigorous TypeScript interfaces, and end-to-end schema validation to prevent runtime surprises.
               </p>
             </div>
             <div className="precision-card">
-              <span className="precision-num">[ 02 ]</span>
               <h4 className="precision-card-title">Micro-Latency Execution</h4>
               <p className="precision-card-desc">
                 Optimized bundle footprints, memoized component trees, streaming SSR, and lean API endpoints.
               </p>
             </div>
             <div className="precision-card">
-              <span className="precision-num">[ 03 ]</span>
               <h4 className="precision-card-title">Defensive Architecture</h4>
               <p className="precision-card-desc">
                 Sanitized request payloads, helmet headers, strict CORS, rate limiting, and centralized error handling.
               </p>
             </div>
             <div className="precision-card">
-              <span className="precision-num">[ 04 ]</span>
               <h4 className="precision-card-title">Universal Responsiveness</h4>
               <p className="precision-card-desc">
                 Seamless fluidity tested across mobile screens, iPads, laptops, and ultra-wide monitor displays.
@@ -492,6 +450,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* --------------------------------------------------------------------
+          SECTION 5.5: EXPERIENCE & PROFESSIONAL JOURNEY
+          -------------------------------------------------------------------- */}
+      <ExperienceSection />
 
       {/* --------------------------------------------------------------------
           SECTION 6: CORE CAPABILITIES GRID (4 Clean Cards)
@@ -509,9 +472,9 @@ export const HomePage: React.FC = () => {
 
           <div className="capabilities-four-grid reveal-stagger-group">
             {capabilities.map((cap) => (
-              <div key={cap.number} className="capability-luxury-card">
+              <div key={cap.title} className="capability-luxury-card">
                 <div className="cap-header-row">
-                  <span className="cap-number-badge">{cap.number}</span>
+                  <span className="cap-accent-bar" aria-hidden="true" />
                   <span className="cap-corner-star">✦</span>
                 </div>
                 <h3 className="cap-title">{cap.title}</h3>
@@ -574,7 +537,7 @@ export const HomePage: React.FC = () => {
               {/* Left Column: Direct Outreach & Status Manifesto */}
               <div className="cta-left-panel reveal-slide-left">
                 <div className="cta-badge-pill">
-                  <span className="cta-dot-live" />
+
                   <span>AVAILABLE FOR NEW PROJECTS</span>
                 </div>
 
@@ -611,7 +574,6 @@ export const HomePage: React.FC = () => {
               <div className="cta-right-panel reveal-slide-right">
                 <div className="cta-form-clean">
                   <h3 className="form-clean-title">Send a Direct Message</h3>
-                  <p className="form-clean-desc">Fill in the details below and I'll get back to you promptly.</p>
 
                   <form className="luxury-contact-form" onSubmit={handleSubmit}>
                     <div className="form-row-dual">
@@ -621,7 +583,6 @@ export const HomePage: React.FC = () => {
                           id="name"
                           name="name"
                           type="text"
-                          placeholder="e.g. John Doe"
                           value={formData.name}
                           onChange={handleChange}
                           required
@@ -635,7 +596,6 @@ export const HomePage: React.FC = () => {
                           id="email"
                           name="email"
                           type="email"
-                          placeholder="e.g. john@example.com"
                           value={formData.email}
                           onChange={handleChange}
                           required
@@ -699,8 +659,8 @@ export const HomePage: React.FC = () => {
                 <img src={logoImg} alt="Ankit Logo" className="footer-logo-img" loading="lazy" decoding="async" />
               </a>
               <p className="footer-tagline">
-                Full Stack Software Engineer specializing in modern React 19 architectures,
-                high-throughput Node.js microservices, and elegant digital experiences.
+                Full Stack Developer with 3–4 years of experience across Laravel, WordPress, CodeIgniter,
+                React.js, Node.js, and Local LLM solutions.
               </p>
             </div>
 
@@ -728,8 +688,7 @@ export const HomePage: React.FC = () => {
               <h4 className="footer-col-title">Connect</h4>
               <ul className="footer-links-list">
                 <li><a href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a></li>
-                <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
-                <li><a href="https://twitter.com" target="_blank" rel="noreferrer">Twitter / X ↗</a></li>
+                <li><a href="https://www.linkedin.com/in/ankit-dhiman-ab0824225" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
               </ul>
             </div>
           </div>
@@ -741,6 +700,19 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      <button
+        type="button"
+        className={`scroll-to-top-btn ${showScrollTop ? 'is-visible' : ''}`}
+        onClick={scrollToTop}
+        aria-label="Scroll back to top"
+        title="Back to top"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
+        </svg>
+      </button>
     </div>
   )
 }
